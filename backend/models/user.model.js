@@ -9,7 +9,7 @@ const userSchema = mongoose.Schema(
     email: {
       type: String,
       required: [true, 'Please add an email'],
-      unique: true, // Setiap email harus unik
+      unique: true,
     },
     password: {
       type: String,
@@ -22,11 +22,16 @@ const userSchema = mongoose.Schema(
     gender: {
       type: String,
       required: [true, 'Please select your gender'],
-      enum: ['Male', 'Female'], // Hanya boleh diisi Male atau Female
+      enum: ['Male', 'Female'],
     },
-    // Kita akan butuh ini nanti untuk kalkulasi kalori yang lebih akurat
-    // weight: { type: Number, required: true },
-    // height: { type: Number, required: true },
+    height: { 
+      type: Number, 
+      required: [true, 'Please add your height'] 
+    },
+    weight: { 
+      type: Number, 
+      required: [true, 'Please add your weight'] 
+    },
   },
   {
     timestamps: true,

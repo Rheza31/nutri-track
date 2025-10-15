@@ -2,15 +2,28 @@ import React, { useState } from 'react';
 import axios from 'axios';
 
 const Register = ({ onSuccess, onSwitchMode, onBack }) => {
-  const [formData, setFormData] = useState({ name: '', email: '', password: '', ageCategory: 'dewasa_muda', gender: 'Male' });
+  // Menambahkan 'height' dan 'weight' ke dalam state formData
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    password: '',
+    ageCategory: 'dewasa_muda',
+    gender: 'Male',
+    height: '',
+    weight: ''
+  });
   const [error, setError] = useState('');
 
-  const handleChange = (e) => { setFormData({ ...formData, [e.target.name]: e.target.value }); };
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (formData.password.length < 6) { return setError('Password minimal harus 6 karakter.'); }
+    if (formData.password.length < 6) {
+      return setError('Password minimal harus 6 karakter.');
+    }
     try {
       await axios.post('/api/users/register', formData);
       onSuccess('Registrasi berhasil! Silakan masuk dengan akun baru Anda.');
@@ -27,6 +40,10 @@ const Register = ({ onSuccess, onSwitchMode, onBack }) => {
         <input type="text" name="name" onChange={handleChange} placeholder="Nama Lengkap" required />
         <input type="email" name="email" onChange={handleChange} placeholder="Email" required />
         <input type="password" name="password" onChange={handleChange} placeholder="Password (min. 6 karakter)" required />
+        {/* Input baru untuk Tinggi Badan */}
+        <input type="number" name="height" onChange={handleChange} placeholder="Tinggi Badan (cm)" required />
+        {/* Input baru untuk Berat Badan */}
+        <input type="number" name="weight" onChange={handleChange} placeholder="Berat Badan (kg)" required />
         <select name="ageCategory" onChange={handleChange} value={formData.ageCategory}>
           <option value="balita">Balita (1 – 3 tahun)</option>
           <option value="anak_kecil">Anak-anak kecil (4 – 6 tahun)</option>
